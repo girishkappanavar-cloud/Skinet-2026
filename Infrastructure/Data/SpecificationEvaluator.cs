@@ -5,8 +5,11 @@ using Core.Interfaces;
 
 namespace Infrastructure.Data
 {
+
     public class SpecificationEvaluator<T> where T : BaseEntity
     {
+
+        // this dont use projection, it returns the entity itself, so we use ISpecification<T> instead of ISpecification<T,TResult>
         public static IQueryable<T> GetQuery(IQueryable<T> query, ISpecification<T> spec)
         { //static allows to use GetQuery without creating an instance of SpecificationEvaluator
             
@@ -32,11 +35,17 @@ namespace Infrastructure.Data
                 query = query.Distinct();
             }
 
+            //pagination logic
+            if (spec.IsPagingEnabled)
+            {
+                query = query.Skip(spec.Skip).Take(spec.Take);
+            }
+
             return query;
         }
         
 
-
+         // this uses projection to select only the required fields from the database instead of selecting all the fields of the entity
          public static IQueryable<TResult> GetQuery<TSpec, TResult>(IQueryable<T> query, ISpecification<T, TResult> spec)
         {
             if (spec.Criteria != null)
@@ -65,6 +74,14 @@ namespace Infrastructure.Data
             if (spec.IsDistinct)
             {
                 selectQuery = selectQuery?.Distinct();
+            }
+         
+            //pagination logic
+            if (spec.IsPagingEnabled)
+            {
+                selectQuery = selectQuery?.Skip(spec.Skip).Take(spec.Take);
+
+                // now we will set or define the pagination parameters in  productSpecParams.cs file 
             }
 
             return selectQuery??query.Cast<TResult>();

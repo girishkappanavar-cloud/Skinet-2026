@@ -1,19 +1,13 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using API.RequestHelpers;
 using Core.Entities;
 using Core.Interfaces;
 using Core.Specifications;
-using Infrastructure.Data;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace API.Controllers
 {
-    [ApiController]
-    [Route("api/[Controller]")]
-    public class ProductsController(IGenericRepository<Product> repo): ControllerBase
+    
+    public class ProductsController(IGenericRepository<Product> repo): BaseApiController
     {
         // private readonly StoreContext context;
         // public ProductsController(StoreContext context)
@@ -23,14 +17,11 @@ namespace API.Controllers
 
 
         [HttpGet]
-        public async Task<ActionResult<IReadOnlyList<Product>>> GetProducts(string ? brand,string ? type,string ? sort)
+        public async Task<ActionResult<IReadOnlyList<Product>>> GetProducts([FromQuery] ProductsSpecParams specParams)
         {
 
-            var spec = new ProductSpecification(brand, type, sort);
-
-            var products = await repo.ListAsync(spec);
-            
-            return Ok(products);
+            var spec = new ProductSpecification(specParams);
+            return await CreatePagedResult(repo, spec, specParams.pageIndex, specParams.PageSize);
         }
 
         [HttpGet("{id:int}")]  //api/products/id

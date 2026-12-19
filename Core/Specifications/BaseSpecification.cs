@@ -24,6 +24,24 @@ namespace Core.Specifications
         public bool IsDistinct { get; private set; }
 
 
+  /// <summary>
+  /// below 3 lines are for pagination, we will use them in our repository to skip and take the records from the database
+  /// </summary>
+        public int Take  { get; private set; }
+        public int Skip  { get; private set; }
+
+        public bool IsPagingEnabled  { get; private set; }
+
+        public IQueryable<T> ApplyCriteria(IQueryable<T> query)
+        {
+            if (Criteria != null)
+            {
+                query = query.Where(Criteria);
+            }
+
+            return query;
+        }
+
         protected void AddOrderBy(Expression<Func<T, object>> orderByExpression)
         {
             OrderBy = orderByExpression;
@@ -37,6 +55,16 @@ namespace Core.Specifications
         protected void ApplyDistinct()
         {
             IsDistinct = true;
+        }
+
+        // for pagination , we provide functionality to skip and take the records from the database
+        protected void ApplyPaging(int skip, int take)
+        {
+            Skip = skip;
+            Take = take;
+            IsPagingEnabled = true;
+
+            // now we will move to SpecificationEvaluator.cs file to implement the logic for pagination based on the specification provided
         }
 
     }
