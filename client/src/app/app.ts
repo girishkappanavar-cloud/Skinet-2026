@@ -1,11 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { Header } from './layout/header/header';
-import { httpResource } from '@angular/common/http';
-import { Pagination } from '../shared/pagination.model';
-import { Product } from '../core/product.model';
+
+import { Shop } from '../features/shop/shop';
 
 @Component({
-  imports: [Header],
+  imports: [Header, Shop],
   selector: 'app-root', // this is called app root bcz this is going to sit at top
   styleUrl: './app.css', // style of root component
   templateUrl: './app.html', // this is a view of component
@@ -33,8 +32,9 @@ import { Product } from '../core/product.model';
 // It is the entry point of the application. It is defined in the index.html file as <app-root></app-root>.
 // the one that sits at the top of the component tree and contains all other components. It is the main component that is bootstrapped when the application starts.
 export class App {
-  private baseUrl = 'https://localhost:5001/api';
-  protected readonly title = signal('Skinet');
-  protected productsResource = httpResource<Pagination<Product>>(() => `${this.baseUrl}/products`);
+  // private baseUrl = 'https://localhost:5001/api'; moved to service file
+  // protected readonly title = signal('Skinet');
+  //protected productsResource = httpResource<Pagination<Product>>(() => `${this.baseUrl}/products`); moved to service file
 
+  // protected shopService = inject(ShopService);moved to service file
 }
