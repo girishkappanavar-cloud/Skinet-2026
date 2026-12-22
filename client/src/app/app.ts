@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { Header } from './layout/header/header';
 
-import { Shop } from '../features/shop/shop';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [Header, Shop],
+  imports: [Header, RouterOutlet],
   selector: 'app-root', // this is called app root bcz this is going to sit at top
   styleUrl: './app.css', // style of root component
   templateUrl: './app.html', // this is a view of component
