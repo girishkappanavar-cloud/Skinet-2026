@@ -1,10 +1,9 @@
 <div class="flex-col gap-3">
   <div class="flex justify-between items-center">
-
     <!-- This is code for paginator -->
     <mat-paginator
       (page)="onPaginationEvent($event)"
-      [length]="shopService.productsResource.value()?.count"
+      [length]="shopService.displayedProducts()?.count"
       [pageSize]="shopService.shopParams().pageSize"
       [showFirstLastButtons]="true"
       [pageSizeOptions]="pageSizeOptions"
@@ -12,26 +11,20 @@
       aria-label="select page"
       class="bg-(--sys-container-on-low)!"
     />
-  
-     <!-- this is code for search bar -->
-       <form 
-        (submit)="OnSearchChange($event)"
-        class="relative flex items-center flex-1 mx-4"
-       >
-         <input
-         [formField]="searchForm.searchTerm"
-         class="flex-1 p-4 text-sm border border-gray-300 rounded-lg h-11"
-         placeholder="search"
-          />
-          <button mat-icon-button type="submit" class="absolute inset-y-0 right-10 flex items-center"> 
 
-             <mat-icon>search</mat-icon>
-          </button>
-       </form>
-     
+    <!-- this is code for search bar -->
+    <form (submit)="OnSearchChange($event)" class="relative flex items-center flex-1 mx-4">
+      <input
+        [formField]="searchForm.searchTerm"
+        class="flex-1 p-4 text-sm border border-gray-300 rounded-lg h-11"
+        placeholder="search"
+      />
+      <button mat-icon-button type="submit" class="absolute inset-y-0 right-10 flex items-center">
+        <mat-icon>search</mat-icon>
+      </button>
+    </form>
 
-     
-     <!-- this is code for Filters and reset -->
+    <!-- this is code for Filters and reset -->
     <div class="flex gap-3 items-center">
       <button mat-stroked-button (click)="openFiltersDialog()">
         <mat-icon>filter_list</mat-icon>
@@ -47,8 +40,10 @@
       </button>
     </div>
   </div>
-  <div class="grid grid-cols-5 gap-4">
-    @for (product of shopService.productsResource.value()?.data; track product.id) {
+  <div class="grid grid-cols-5 gap-4 transition-opacity"
+  [class.opacity-50]="shopService.productsResource.isLoading()"
+  >
+    @for (product of shopService.displayedProducts()?.data; track product.id) {
       <app-product-item [product]="product"></app-product-item>
     }
   </div>

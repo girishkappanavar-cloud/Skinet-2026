@@ -6,15 +6,26 @@
 
 @use '@angular/material' as mat;
 
+:root {
+  @include mat.button-overrides(
+    (
+      filled-container-shape: 6px,
+      outlined-container-shape: 6px,
+    )
+  );
+}
+
+.snackbar-error {
+  @include mat.snack-bar-overrides(
+    (
+      button-color: var(--mat-sys-on-error),
+      container-color:var(--mat-sys-error),
+      supporting-text-color: var(--mat-sys-on-error)
+    )
+  );
+}
+
 html {
-  :root {
-    @include mat.button-overrides(
-      (
-        filled-container-shape: 6px,
-        outlined-container-shape: 6px,
-      )
-    );
-  }
   height: 100%;
   @include mat.theme(
     (
